@@ -20,10 +20,13 @@ export default function SmoothScroll() {
       return;
     }
 
+    // Reset to top to prevent offset issues after gate opening
+    window.scrollTo(0, 0);
+
     const lenis = new Lenis({
       duration: 1.15,
       easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      touchMultiplier: 1.5,
+      touchMultiplier: 1.8,
     });
 
     registerLenis(lenis);

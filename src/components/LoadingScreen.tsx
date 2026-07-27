@@ -5,7 +5,7 @@ import gsap from "gsap";
 
 import { lockScroll, prefersReducedMotion, unlockScroll } from "@/lib/scroll";
 
-const MASK_WIDTH = 800;
+const MASK_WIDTH = 600;
 
 /** Tunggu font + asset selesai, dengan batas waktu supaya tidak menggantung. */
 function waitForAssets(timeoutMs = 5000): Promise<void> {
@@ -33,6 +33,9 @@ export default function LoadingScreen() {
 
   useEffect(() => {
     lockScroll();
+    // Force scroll to top so Hero is visible when loading finishes
+    window.scrollTo(0, 0);
+
     const root = rootRef.current;
     if (!root) return;
 
@@ -116,95 +119,80 @@ export default function LoadingScreen() {
   return (
     <div
       ref={rootRef}
-      className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-cream px-6 selection:bg-none"
+      className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-cream px-4 sm:px-6 selection:bg-transparent"
       role="status"
       aria-live="polite"
       aria-label="Memuat undangan Algi dan Unan"
     >
-      {/* Decorative background collage shapes */}
+      {/* Decorative background glow */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden opacity-30">
-        <div className="absolute top-[10%] left-[8%] h-48 w-48 rounded-full bg-clay-soft/40 blur-3xl" />
-        <div className="absolute bottom-[15%] right-[10%] h-60 w-60 rounded-full bg-sage-soft/50 blur-3xl" />
+        <div className="absolute top-[10%] left-[8%] h-32 w-32 sm:h-48 sm:w-48 rounded-full bg-clay-soft/40 blur-3xl" />
+        <div className="absolute bottom-[15%] right-[10%] h-40 w-40 sm:h-60 sm:w-60 rounded-full bg-sage-soft/50 blur-3xl" />
       </div>
 
-      <div className="js-loader-mark relative z-10 w-full max-w-2xl text-center">
+      <div className="js-loader-mark relative z-10 w-full max-w-md sm:max-w-lg md:max-w-2xl text-center">
         {/* SVG Floral Line Art Accent */}
-        <div className="mb-4 flex justify-center gap-4">
-          <svg className="js-floral-petal h-10 w-10 text-moss" viewBox="0 0 100 100" fill="currentColor">
+        <div className="mb-3 sm:mb-4 flex justify-center gap-3 sm:gap-4">
+          <svg className="js-floral-petal h-7 w-7 sm:h-10 sm:w-10 text-moss" viewBox="0 0 100 100" fill="currentColor">
             <path d="M50 10 C60 30, 90 40, 90 50 C90 60, 60 70, 50 90 C40 70, 10 60, 10 50 C10 40, 40 30, 50 10 Z" opacity="0.8" />
             <circle cx="50" cy="50" r="8" fill="#bb8770" />
           </svg>
-          <svg className="js-floral-petal h-10 w-10 text-clay" viewBox="0 0 100 100" fill="currentColor">
+          <svg className="js-floral-petal h-7 w-7 sm:h-10 sm:w-10 text-clay" viewBox="0 0 100 100" fill="currentColor">
             <path d="M50 10 C60 30, 90 40, 90 50 C90 60, 60 70, 50 90 C40 70, 10 60, 10 50 C10 40, 40 30, 50 10 Z" opacity="0.85" />
             <circle cx="50" cy="50" r="8" fill="#43594a" />
           </svg>
         </div>
 
+        {/* SVG text uses smaller viewBox so it fits mobile without overflow */}
         <svg
-          viewBox="0 0 800 200"
+          viewBox="0 0 600 160"
           className="w-full text-ink"
           aria-hidden="true"
           style={{ fontFamily: "var(--font-cute)" }}
         >
           <defs>
-            <mask
-              id="loader-mask-outline"
-              maskUnits="userSpaceOnUse"
-              x="0"
-              y="0"
-              width="800"
-              height="200"
-            >
-              <rect className="js-mask-outline" x="0" y="0" width="0" height="200" fill="#fff" />
+            <mask id="loader-mask-outline" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="160">
+              <rect className="js-mask-outline" x="0" y="0" width="0" height="160" fill="#fff" />
             </mask>
-            <mask
-              id="loader-mask-fill"
-              maskUnits="userSpaceOnUse"
-              x="0"
-              y="0"
-              width="800"
-              height="200"
-            >
-              <rect className="js-mask-fill" x="0" y="0" width="0" height="200" fill="#fff" />
+            <mask id="loader-mask-fill" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="160">
+              <rect className="js-mask-fill" x="0" y="0" width="0" height="160" fill="#fff" />
             </mask>
           </defs>
 
-          {/* SVG Line Drawing Stroke (Garis Teks Outlined) */}
+          {/* SVG Line Drawing Stroke */}
           <text
-            x="400"
-            y="130"
+            x="300"
+            y="95"
             textAnchor="middle"
-            fontSize="108"
+            fontSize="72"
             fill="none"
             stroke="#43594a"
-            strokeWidth="1.8"
+            strokeWidth="1.4"
             strokeLinecap="round"
             mask="url(#loader-mask-outline)"
-            className="tracking-wide"
           >
             algi dan unan
           </text>
 
-          {/* SVG Fill Text (Terisi Warna Solid) */}
+          {/* SVG Fill Text */}
           <text
-            x="400"
-            y="130"
+            x="300"
+            y="95"
             textAnchor="middle"
-            fontSize="108"
+            fontSize="72"
             fill="#1e2a23"
             mask="url(#loader-mask-fill)"
-            className="tracking-wide"
           >
             algi dan unan
           </text>
         </svg>
 
-        <div className="js-loader-rule mx-auto mt-4 h-0.5 w-48 rounded-full bg-gradient-to-r from-transparent via-moss/50 to-transparent" />
+        <div className="js-loader-rule mx-auto mt-3 sm:mt-4 h-0.5 w-32 sm:w-48 rounded-full bg-gradient-to-r from-transparent via-moss/50 to-transparent" />
       </div>
 
-      <div className="js-loader-hint relative z-10 mt-8 flex items-center gap-2 text-sm font-cute tracking-widest text-moss/80 opacity-0">
+      <div className="js-loader-hint relative z-10 mt-6 sm:mt-8 flex items-center gap-2 text-xs sm:text-sm font-cute tracking-widest text-moss/80 opacity-0">
         <span className="inline-block h-1.5 w-1.5 rounded-full bg-clay animate-pulse" />
-        <span>Menyiapkan momen indah Algi &amp; Unan...</span>
+        <span>Menyiapkan momen indah...</span>
       </div>
     </div>
   );
