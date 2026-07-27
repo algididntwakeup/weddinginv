@@ -1,0 +1,39 @@
+// Skema database sesuai bagian 10.2 PRD.
+// Jalankan `npm run db:push` setelah DATABASE_URL diisi.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Attendance {
+  hadir
+  tidak_hadir
+  masih_ragu
+}
+
+model Message {
+  id         String     @id @default(uuid())
+  name       String
+  attendance Attendance
+  guestCount Int?
+  message    String
+  isApproved Boolean    @default(true)
+  createdAt  DateTime   @default(now())
+
+  @@index([createdAt])
+}
+
+/// Akun admin dibuat minimal: v1 hanya satu akun yang dipakai bersama.
+/// Kredensial default dibaca dari environment variable, tabel ini disiapkan
+/// kalau nanti mau dipindah ke database.
+model AdminUser {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+}

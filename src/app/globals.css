@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   Design tokens -- palet "moody pastel floral collage" terinspirasi hutan pinus
+   Green Forest Lembang & album EP collage aesthetic (The Chainsmokers style).
+--------------------------------------------------------------------------- */
+@theme {
+  --color-ink: #1e2a23;
+  --color-moss: #43594a;
+  --color-sage: #8fa68d;
+  --color-sage-soft: #c3d0bd;
+  --color-sage-mist: #dee5d7;
+  --color-clay: #bb8770;
+  --color-clay-soft: #e3c5b4;
+  --color-cream: #f7f2ea;
+  --color-mist: #ebe5d9;
+  --color-blush: #f4dcd6;
+  --color-petal: #fcf6f0;
+
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-cute: var(--font-caveat), "Comic Sans MS", cursive, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--color-sage-soft);
+    color: var(--color-ink);
+  }
+}
+
+@layer components {
+  /* Cute handwritten accent */
+  .font-cute {
+    font-family: var(--font-cute);
+  }
+
+  /* Label kecil bergaya editorial: "01 — Momen" */
+  .eyebrow {
+    font-size: 0.6875rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-moss);
+    opacity: 0.75;
+  }
+
+  .field {
+    width: 100%;
+    border-radius: 0.125rem;
+    border: 1px solid color-mix(in srgb, var(--color-moss) 25%, transparent);
+    background-color: color-mix(in srgb, var(--color-cream) 70%, white);
+    padding: 0.75rem 0.875rem;
+    font-size: 0.9375rem;
+    color: var(--color-ink);
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .field:focus {
+    border-color: var(--color-moss);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-sage) 30%, transparent);
+  }
+
+  .field::placeholder {
+    color: color-mix(in srgb, var(--color-ink) 40%, transparent);
+  }
+
+  /* Chainsmokers EP Collage Art Styling */
+  .collage-card {
+    background: #fffcf8;
+    border: 1px solid rgba(67, 89, 74, 0.12);
+    box-shadow: 0 10px 30px -10px rgba(30, 42, 35, 0.08), 0 4px 6px -2px rgba(30, 42, 35, 0.03);
+    position: relative;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+  }
+
+  .collage-card:hover {
+    transform: translateY(-4px) rotate(1deg);
+    box-shadow: 0 18px 40px -12px rgba(30, 42, 35, 0.14);
+  }
+
+  .polaroid-frame {
+    background: #ffffff;
+    padding: 12px 12px 28px 12px;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    box-shadow: 2px 8px 24px rgba(30, 42, 35, 0.12);
+    position: relative;
+    display: inline-block;
+  }
+
+  .paper-tape {
+    position: absolute;
+    height: 22px;
+    width: 70px;
+    background-color: rgba(235, 229, 217, 0.75);
+    border: 1px dashed rgba(67, 89, 74, 0.25);
+    backdrop-filter: blur(2px);
+    z-index: 10;
+    pointer-events: none;
+  }
+
+  .sticker-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    background: var(--color-mist);
+    border: 1.5px dashed var(--color-sage);
+    font-family: var(--font-cute);
+    font-size: 1.125rem;
+    color: var(--color-ink);
+    box-shadow: 2px 2px 0px var(--color-moss);
+  }
+}
+
+/* SVG Line Drawing Keyframe Animation */
+@keyframes svgPathDraw {
+  0% {
+    stroke-dashoffset: 1000;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-line-draw {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: svgPathDraw 2.4s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+/* Lenis: dibutuhkan supaya smooth scroll bekerja benar */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Hormati preferensi reduce motion di level global */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
